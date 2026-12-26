@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belal AlSabbagh, portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Belal AlSabbagh, an Information Systems graduate. Visitors browse project cards, open a project's details page with screenshots and workflow, and find contact links. It has light and dark themes.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f5f8fb;--card:#fff;--ink:#10233f;--mute:#52627a;--blue:#1d5fd1;--line:#cfdae8;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1a2e;--card:#13243f;--ink:#e8eef8;--mute:#9fb0c9;--blue:#73a7ff;--line:#27395a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1a2e;--card:#13243f;--ink:#e8eef8;--mute:#9fb0c9;--blue:#73a7ff;--line:#27395a}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px}a{color:var(--blue);text-underline-offset:3px}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.05;margin:32px 0 16px}h2{margin:48px 0 16px;font-size:1.5rem;border-top:1px solid var(--line);padding-top:24px}
+.lead{max-width:60ch;color:var(--mute)}img{max-width:100%;display:block;border:1px solid var(--line);border-radius:8px}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}.card>*{min-width:0}.card h3{margin:0;line-height:1.25}
+.btn{display:inline-block;background:var(--blue);color:var(--bg);padding:8px 18px;border-radius:8px;text-decoration:none;margin-right:16px}
+.m{color:var(--mute)}figure{margin:0 0 24px}figcaption{font-size:.9rem;color:var(--mute);margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0;list-style-position:inside}.flow li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:12px}
+@media(max-width:700px){.card{grid-template-columns:1fr}}
+</style></head><body><main id="app"></main>
+<script src="projects.js"></script>
+<script>
+const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const part=(t,h)=>h?`<h2>${t}</h2>${h}`:'';
+const gh=p=>`<a href="${p.github}" target="_blank" rel="noopener">GitHub repository</a>`;
+const card=p=>`<article class="card">${p.images?.[0]?`<img src="${p.images[0].src}" alt="Screenshot of ${p.name}">`:''}<div><h3>${p.name}</h3><p>${p.summary}</p><p class="m">${p.tools.join(', ')}</p><a class="btn" href="#${p.id}">Explore project</a>${gh(p)}</div></article>`;
+const home=()=>`<h1>Belal Waleed AlSabbagh</h1>
+<p class="lead">Information Systems graduate in Riyadh (Almaarefa University, GPA 3.76) with hands-on backend experience. I completed the Jeel software development program at Riyad Bank.</p>
+<p><a class="btn" href="mailto:bhajwais30@gmail.com">Email me</a><a href="https://github.com/dev-belal-Waleed" target="_blank" rel="noopener">GitHub profile</a></p>
+<h2>Projects</h2>${PROJECTS.map(card).join('')}
+<h2>Skills</h2><p>SQL, Python, Strapi, role-based access control, HTML, CSS, React, Vite, Git, GitHub, Excel, PowerPoint. Arabic (native) and English.</p>`;
+const detail=p=>`<p><a href="#home">Back to all projects</a></p><h1>${p.name}</h1><p class="lead">${p.summary}</p><p>${gh(p)}</p>
+${part('Overview',p.overview&&`<p>${p.overview}</p>`)}${part('Problem it solves',p.problem&&`<p>${p.problem}</p>`)}${part('Objectives',p.objectives&&list(p.objectives))}
+${part('Technologies',`<p>${p.tools.join(', ')}</p>`)}${part('How it works',p.how&&`<p>${p.how}</p>`)}
+${part('Workflow',p.workflow&&`<ol class="flow">${p.workflow.map(s=>`<li>${s}</li>`).join('')}</ol>`)}
+${part('Screenshots',p.images&&p.images.map(i=>`<figure><img src="${i.src}" alt="${i.caption}"><figcaption>${i.caption}</figcaption></figure>`).join(''))}
+${part('Key features',p.features&&list(p.features))}${part('What this project practiced',p.learned&&list(p.learned))}${part('Current limitations',p.limits&&`<p>${p.limits}</p>`)}`;
+function show(){const p=PROJECTS.find(x=>'#'+x.id===location.hash);document.getElementById('app').innerHTML=p?detail(p):home();scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script></body></html>
