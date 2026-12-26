@@ -8,8 +8,8 @@ window.PROJECTS = [
   tools: ["Python","Streamlit","pandas","NumPy","Plotly","Prophet"],
   github: "https://github.com/dev-belal-Waleed/Intelligent-Decision-Support-System-IDSS",
   images: [
-    {src:"images/analysis.jpg", caption:"Summary figures and sales trend (generated sample data)"},
-    {src:"images/seasonality.jpg", caption:"Seasonality and distribution charts (generated sample data)"}
+    {src:"analysis.jpg", caption:"Summary figures and sales trend (generated sample data)"},
+    {src:"seasonality.jpg", caption:"Seasonality and distribution charts (generated sample data)"}
   ],
   overview: "A university project by a team of four students. A user uploads sales records and gets interactive analysis in one dashboard.",
   problem: "Sales files are hard to read as raw rows, and planning by intuition is unreliable. The dashboard turns the records into charts and summaries that support decisions.",
